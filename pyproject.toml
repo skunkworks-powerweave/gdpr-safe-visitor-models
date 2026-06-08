@@ -1,0 +1,29 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "gdpr-safe-visitor-models"
+version = "1.0.0"
+description = "Privacy-safe web-visitor event dataclasses: events store a hashed IP and reject a raw one, and a provider config physically cannot be activated without an explicit jurisdiction acknowledgement."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { file = "LICENSE" }
+authors = [{ name = "Tarun Bhasin" }]
+keywords = ["gdpr", "privacy", "consent", "ip-hashing", "dataclass", "compliance", "visitor", "governance"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Software Development :: Libraries",
+    "Topic :: Security",
+    "Typing :: Typed",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/gdpr_safe_visitor_models"]
